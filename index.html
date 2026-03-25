@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmeerTech — Slimmer smeren, minder stilstand</title>
+  <meta name="description" content="SmeerTech digitaliseert het smeerschema van uw productieomgeving. Automatische herinneringen, real-time overzicht en volledige traceerbaarheid.">
+  <link rel="icon" href="logo.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #1D234F;
+      --navy-light: #252c5e;
+      --orange: #EF8000;
+      --orange-hover: #d97200;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --white-8: rgba(255,255,255,0.08);
+      --white-10: rgba(255,255,255,0.10);
+      --white-12: rgba(255,255,255,0.12);
+      --white-15: rgba(255,255,255,0.15);
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--navy); color: #fff; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    .nav { position: fixed; top: 0; width: 100%; z-index: 50; background: rgba(29,35,79,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--white-10); }
+    .nav-inner { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-logo img { width: 2rem; height: 2rem; object-fit: contain; }
+    .nav-logo span { font-size: 1rem; font-weight: 600; letter-spacing: 0.025em; }
+    .btn { display: inline-block; padding: 0.625rem 1.5rem; background: var(--orange); color: #fff; font-weight: 600; border-radius: 0.5rem; font-size: 0.875rem; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: var(--orange-hover); }
+    .btn-ghost { background: var(--white-8); border: 1px solid var(--white-15); }
+    .btn-ghost:hover { background: var(--white-12); }
+    .btn-lg { padding: 0.875rem 2rem; font-size: 1rem; }
+
+    /* Hero */
+    .hero { padding: 8rem 1.5rem 5rem; text-align: center; }
+    .hero-inner { max-width: 48rem; margin: 0 auto; }
+    .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--white-8); padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--slate-400); margin-bottom: 1.5rem; }
+    .badge-dot { width: 0.5rem; height: 0.5rem; background: #34d399; border-radius: 50%; }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+    .highlight { color: var(--orange); }
+    .hero p { margin-top: 1.5rem; font-size: clamp(1.1rem, 2vw, 1.25rem); color: var(--slate-400); max-width: 36rem; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .hero-buttons { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+    /* Features */
+    .features { padding: 5rem 1.5rem; }
+    .features-inner { max-width: 64rem; margin: 0 auto; }
+    .features h2 { font-size: 1.875rem; font-weight: 600; text-align: center; margin-bottom: 1rem; }
+    .features > .features-inner > p { color: var(--slate-400); text-align: center; margin-bottom: 3.5rem; max-width: 32rem; margin-left: auto; margin-right: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card { background: rgba(255,255,255,0.05); border: 1px solid var(--white-10); border-radius: 0.75rem; padding: 1.5rem; transition: background 0.2s; }
+    .card:hover { background: var(--white-8); }
+    .card-icon { width: 2.5rem; height: 2.5rem; background: rgba(239,128,0,0.15); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: var(--orange); margin-bottom: 1rem; }
+    .card-icon svg { width: 1.5rem; height: 1.5rem; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.875rem; color: var(--slate-400); line-height: 1.6; }
+
+    /* Stats */
+    .stats { padding: 3rem 1.5rem 5rem; }
+    .stats-inner { max-width: 64rem; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; text-align: center; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--orange); }
+    .stat-label { font-size: 0.875rem; color: var(--slate-400); margin-top: 0.25rem; }
+
+    /* CTA */
+    .cta { padding: 5rem 1.5rem; }
+    .cta-box { max-width: 48rem; margin: 0 auto; text-align: center; background: rgba(255,255,255,0.05); border: 1px solid var(--white-10); border-radius: 0.75rem; padding: 3rem 2rem; }
+    .cta-box h2 { font-size: 1.875rem; font-weight: 600; margin-bottom: 1rem; }
+    .cta-box p { color: var(--slate-400); margin-bottom: 2rem; max-width: 28rem; margin-left: auto; margin-right: auto; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--white-10); padding: 2rem 1.5rem; }
+    .footer-inner { max-width: 64rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-logo img { width: 1.5rem; height: 1.5rem; object-fit: contain; opacity: 0.6; }
+    .footer-logo span { font-size: 0.875rem; color: var(--slate-500); }
+    footer small { font-size: 0.75rem; color: var(--slate-600); }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="logo.png" alt="SmeerTech">
+        <span>SmeerTech</span>
+      </a>
+      <a href="mailto:info@smeertech.nl" class="btn">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Smeerbeheer geautomatiseerd
+      </div>
+      <h1>Slimmer smeren,<br><span class="highlight">minder stilstand</span></h1>
+      <p>SmeerTech digitaliseert het smeerschema van uw productieomgeving. Automatische herinneringen, real-time overzicht en volledige traceerbaarheid.</p>
+      <div class="hero-buttons">
+        <a href="mailto:info@smeertech.nl" class="btn btn-lg">Demo aanvragen</a>
+        <a href="#features" class="btn btn-lg btn-ghost">Meer informatie</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Digitaal smeerbeheer</div>
+      </div>
+      <div>
+        <div class="stat-number">0</div>
+        <div class="stat-label">Vergeten smeerbeurten</div>
+      </div>
+      <div>
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Inzicht in machinestatus</div>
+      </div>
+      <div>
+        <div class="stat-number">HACCP</div>
+        <div class="stat-label">Audit-ready logboek</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="features-inner">
+      <h2>Alles onder controle</h2>
+      <p>Van planning tot uitvoering — SmeerTech houdt uw machinepark in optimale conditie.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <h3>Smeerschema</h3>
+          <p>Digitaal overzicht van alle machines, frequenties en smeermiddelen. Nooit meer een beurt vergeten.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <h3>Automatische herinneringen</h3>
+          <p>Notificaties wanneer een smeerbeurt nadert. Per e-mail of direct in de app. Nooit meer te laat.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3>Monteur dashboard</h3>
+          <p>Elk teamlid heeft een eigen login met mobiel-vriendelijk dashboard en smeerregistratie.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3>Real-time dashboard</h3>
+          <p>Status van alle machines in een oogopslag. Rood, geel, groen — direct zien wat aandacht nodig heeft.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3>Export & logboek</h3>
+          <p>Volledige smeerhistorie exporteerbaar als CSV of PDF. Klaar voor audits en certificeringen.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3>Food grade compliance</h3>
+          <p>Onderscheid tussen food grade (H1) en non-food grade smeermiddelen. Compliance ingebouwd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-box">
+      <h2>Klaar om te starten?</h2>
+      <p>Neem contact op voor een demo of vraag direct een account aan voor uw productieomgeving.</p>
+      <a href="mailto:info@smeertech.nl" class="btn btn-lg">Demo aanvragen</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="logo.png" alt="SmeerTech">
+        <span>SmeerTech</span>
+      </div>
+      <small>&copy; 2026 SmeerTech — Smeerschema Beheer</small>
+    </div>
+  </footer>
+
+</body>
+</html>
